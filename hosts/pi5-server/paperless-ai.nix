@@ -4,7 +4,7 @@
     virtualisation.oci-containers = {
       backend = "podman";
       containers.paperless-ai = {
-        image = "docker.io/clusterzx/paperless-ai:4.8.2@sha256:0a69d31e2f9451c342bc53ee1c5bd7bf09da7516427c3da5554d97a49e1c67c0";
+        image = "docker.io/clusterzx/paperless-ai:4.8.3@sha256:ffcdf8b3e82400b5541bf5183e6f9f3924b9b143cf7e0d8b5c217f3de266af98";
         environment = {
           PAPERLESS_AI_HOST = "0.0.0.0";
           PAPERLESS_AI_PORT = "3000";
