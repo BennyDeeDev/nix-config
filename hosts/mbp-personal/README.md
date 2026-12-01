@@ -106,6 +106,19 @@ Apple's Fn + Control window shortcuts remain available.
 
 ## Troubleshooting
 
+### Stale direnv hook after rebuilding
+
+An existing shell can retain a direnv hook pointing to a removed Nix store
+path. If `_direnv_hook` reports `no such file or directory`, open a new
+terminal tab or replace the current shell:
+
+```bash
+exec zsh -l
+```
+
+Home Manager's generated shell configuration references the current direnv
+package; no additional rebuild is needed.
+
 ### Unexpected files in /etc
 
 nix-darwin will not overwrite unmanaged files. Back up only the paths named

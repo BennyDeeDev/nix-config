@@ -9,8 +9,7 @@ let
   homeAssistant = import ./home-assistant.nix;
   lovelace = import ./lovelace.nix;
   immich = import ./immich.nix;
-  ollama = import ./ollama.nix;
-  paperless = import ./paperless.nix;
+  paperlessAi = import ./paperless-ai.nix;
   otbr = import ./otbr.nix;
   matter = import ./matter.nix;
   ntfy = import ./ntfy.nix;
@@ -34,8 +33,7 @@ in
       homeAssistant.nixos
       lovelace.nixos
       immich.nixos
-      ollama.nixos
-      paperless.nixos
+      paperlessAi.nixos
       otbr.nixos
       matter.nixos
       ntfy.nixos

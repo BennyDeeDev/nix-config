@@ -7,6 +7,7 @@
         "Final Cut Pro" = 424389933;
       };
       casks = [
+        "chatbox"
         "google-drive"
         "ledger-wallet"
         "obs"
