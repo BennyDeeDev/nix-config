@@ -32,6 +32,10 @@ The configured rebuild aliases use this checkout path.
 Sign in to the App Store with the account that owns the configured apps,
 Xcode and Final Cut Pro.
 
+Install and prepare full Xcode before the first switch, as described under
+[Local models](#local-models). The oMLX Homebrew build needs its Metal compiler;
+Command Line Tools alone are not sufficient.
+
 ### 4. Grant Terminal permissions
 
 Run the first switch from Terminal.app. In **System Settings → Privacy &
@@ -80,6 +84,53 @@ After bootstrap, `darwin-rebuild` is installed:
 ```bash
 sudo darwin-rebuild switch --flake ~/Repos/nix-config#mbp-personal
 ```
+
+## Local models
+
+Install full Xcode, not just Command Line Tools, from the App Store. Prepare
+the Metal toolchain before rebuilding:
+
+```bash
+sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+sudo xcodebuild -runFirstLaunch
+xcodebuild -downloadComponent MetalToolchain
+xcrun metal --version
+```
+
+After rebuilding, run `omlx start` and open <http://localhost:8000/admin>
+to download models and manage settings in the dashboard.
+
+### Paperless-AI MCP
+
+These settings are manual, outside Nix. Install oMLX's optional MCP SDK;
+Homebrew upgrades or reinstalls may require repeating this:
+
+```bash
+"$(brew --prefix omlx)/libexec/bin/python" -m pip install 'mcp>=2,<3'
+```
+
+In Paperless-AI, create a personal API key with **MCP** permission and the
+document permissions you need. This is separate from the oMLX API key.
+Create `~/.omlx/mcp.json` outside the repository, merging any existing servers:
+
+```json
+{
+  "mcpServers": {
+    "paperless-ai": {
+      "transport": "streamable-http",
+      "url": "https://docs.benjaminderksen.com/mcp",
+      "headers": {
+        "Authorization": "Bearer YOUR_PAPERLESS_PERSONAL_API_KEY"
+      }
+    }
+  }
+}
+```
+
+Restrict the file with `chmod 600 ~/.omlx/mcp.json`. In oMLX's
+**Settings → Global Settings → MCP**, set **Config Path** to
+`/Users/benjaminderksen/.omlx/mcp.json` and enable **Expose MCP Tools**.
+Keep this MCP entry in oMLX, not OpenCode. Revoke replaced keys in Paperless-AI.
 
 ## Shortcuts
 

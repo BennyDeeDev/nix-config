@@ -4,7 +4,7 @@
 }:
 
 let
-  ollama = import ./ollama.nix;
+  omlx = import ./omlx.nix;
 in
 {
   darwin = {
@@ -19,7 +19,7 @@ in
           profiles.terminal.homeManager
           profiles.macos.homeManager
           sopsModule.homeManager
-          ollama.homeManager
+          omlx.homeManager
         ];
 
         home.stateVersion = "26.05";

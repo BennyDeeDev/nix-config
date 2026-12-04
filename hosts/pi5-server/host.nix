@@ -15,6 +15,7 @@
       "ntfy-topic".sopsFile = ../../secrets/pi5-server.yaml;
       "gatus-external-token".sopsFile = ../../secrets/pi5-server.yaml;
       "caddy-basic-auth-hash".sopsFile = ../../secrets/pi5-server.yaml;
+      "omlx-api-key".sopsFile = ../../secrets/pi5-server.yaml;
     };
 
     my.nas.shares = [

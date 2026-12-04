@@ -11,6 +11,7 @@ let
   host = import ./host.nix;
   sopsModule = import ../../modules/sops.nix { inherit sops-nix; };
   homebrew = import ./homebrew.nix;
+  omlx = import ./omlx.nix;
 in
 {
   darwin = {
@@ -18,6 +19,7 @@ in
       profiles.macos.darwin
       homeManagerConfig.darwin
       homebrew.darwin
+      omlx.darwin
       host.darwin
     ];
   };
