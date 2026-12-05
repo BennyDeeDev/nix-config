@@ -10,9 +10,9 @@
           apiKey = "{file:~/.config/omlx/api-key}";
         };
         models = {
-          ornith = {
-            name = "Ornith 1.5 35B (6-bit)";
-            modelID = "Ornith-1.5-35B-A3B-MLX-6bit";
+          qwen36 = {
+            name = "Qwen3.6 35B-A3B (oQ8e MTP)";
+            modelID = "Qwen3.6-35B-A3B-oQ8e-mtp";
             capabilities = {
               tools = true;
               input = [ "text" ];
@@ -29,8 +29,8 @@
             };
           };
           qwen = {
-            name = "Qwen3.8 27B (6-bit)";
-            modelID = "Qwen3.8-27B-MLX-6bit";
+            name = "Qwen3.8 27B (oQ4e fp16 MTP)";
+            modelID = "Qwen3.8-27B-oQ4e-fp16-mtp";
             capabilities = {
               tools = true;
               input = [ "text" ];
@@ -47,8 +47,8 @@
             };
           };
           gemma = {
-            name = "Gemma 4 26B-A4B (6-bit)";
-            modelID = "gemma-4-26b-a4b-it-6bit";
+            name = "Gemma 4 31B (oQ4e MTP)";
+            modelID = "gemma-4-31B-it-oQ4e-mtp";
             capabilities = {
               tools = true;
               input = [ "text" ];
