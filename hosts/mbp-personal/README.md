@@ -132,6 +132,68 @@ Restrict the file with `chmod 600 ~/.omlx/mcp.json`. In oMLX's
 `/Users/benjaminderksen/.omlx/mcp.json` and enable **Expose MCP Tools**.
 Keep this MCP entry in oMLX, not OpenCode. Revoke replaced keys in Paperless-AI.
 
+### Paperless audit prompts
+
+Run Prompt 1 first, then Prompt 2 using its saved analyses.
+
+#### Prompt 1 — Independent document analysis
+
+```text
+Independently analyze every document in Paperless-ngx, one document at a time.
+
+Ignore existing metadata and classifications. Determine from the document itself:
+- Correspondent: Actual issuing person or organization.
+- Document type: True nature and purpose.
+- Created date: Original document date.
+- Title: Precise, concise and factual description.
+- Tags: Which of the two relevant persons the document concerns. No other tags
+  are permitted.
+Think critically, consider alternative interpretations and support conclusions
+with evidence. Record uncertainty rather than guessing.
+
+For each document, save its ID, proposed metadata, supporting evidence,
+reasoning and confidence.
+
+Maintain persistent progress and analysis files. Resume interrupted work without
+repeating completed analyses. Record and retry failures.
+
+Process the entire archive without sampling or skipping documents.
+
+Strictly read-only. Propose metadata but never apply changes to Paperless-ngx.
+```
+
+#### Prompt 2 — Metadata and taxonomy audit
+
+```text
+Audit the entire Paperless-ngx metadata structure using the independent document
+analyses and existing metadata.
+
+Discover recurring patterns and critically evaluate:
+- Correspondents: Incorrect assignments, duplicates, aliases and naming inconsistencies.
+- Document types: Incorrect classifications, redundant categories, missing types
+  and inconsistent granularity.
+- Created dates: Incorrect or unsupported dates.
+- Titles: Accuracy, clarity and consistency.
+- Tags: Correct assignment of the two relevant persons. No other tags are permitted.
+Do not blindly trust existing metadata or independent findings. Resolve
+discrepancies using evidence and archive-wide context.
+
+Process one metadata dimension at a time. Maintain persistent progress and
+reconciliation files. Resume interrupted work without repeating completed
+analyses.
+
+For every proposed change, record the affected document IDs, existing values,
+proposed values, reasoning, evidence and confidence.
+
+Preserve correct metadata. Flag unresolved uncertainties for manual review.
+
+Produce a consolidated report containing proposed document-level corrections and
+archive-level structural improvements.
+
+Strictly read-only. Propose changes but never execute them. Do not create,
+update, merge or delete anything in Paperless-ngx.
+```
+
 ## Shortcuts
 
 **Hyper** means **Control + Option + Command** on macOS and
