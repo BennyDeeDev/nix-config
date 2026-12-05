@@ -18,6 +18,40 @@ age key, then deploy `pi5-server`. The same AArch64 image also boots a Pi 3B+.
 | Matter.js UI and WebSocket API | 5580 | <https://matter.benjaminderksen.com> (Basic Auth); Home Assistant uses `ws://localhost:5580/ws` |
 | Blocky DNS | 53 (TCP/UDP) | `192.168.178.10:53` and `[fd22:f689:1dae::2ecf:67ff:fe26:7db]:53` |
 | PostgreSQL (Immich) | Unix socket | Pi only |
+| Paperless scan inbox (SMB) | 445 / 139 | `smb://192.168.178.10/scans` |
+
+## Scan directly into Paperless-AI
+
+The Pi exposes `/srv/scans` as an SMB inbox for Paperless-AI. It is mounted
+into the container as `/scans` and watched for imports.
+
+After [deploying](#rebuild-the-server), set or reset the Samba password:
+
+```bash
+ssh -t benjamin@pi5-server.fritz.box 'sudo smbpasswd -a benjamin'
+```
+
+Enter your Linux password for `sudo`, then choose and confirm the Samba
+password. This password is independent of your Linux login and NAS secrets.
+Deploy this version before setting it, so the old activation script no longer
+overwrites it.
+
+1. In Paperless-AI's **Settings → Archive → Watch folder**, confirm `/scans`,
+   select your library, and choose **Move** after import to retain originals
+   in `.done/<date>/` while testing. The default is to delete imported files.
+2. In Finder, press `⌘K`, connect to `smb://192.168.178.10/scans`, and
+   log in as `benjamin` with the Samba password you just set. Replace any old
+   saved credentials in Keychain.
+3. In Epson ScanSmart, save PDFs directly to the share with unique names.
+4. Check **Inbox → Recent intake** for a successful `folder` import.
+
+Reconnect the share before scanning after a restart. Imports normally start
+after 10–20 seconds; failed files go into `.failed/` with an error explanation.
+Finder's `⌘⇧.` shows hidden folders. Retained `.done` files need manual cleanup.
+
+The scans folder and Samba password database are not backed up. The password
+survives rebuilds; run the command again to reset it or after reinstalling.
+Use the share on your LAN; do not forward SMB ports.
 
 ## FRITZ!Box networking
 
