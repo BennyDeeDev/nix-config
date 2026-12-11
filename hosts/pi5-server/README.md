@@ -350,12 +350,13 @@ configuration was restored.
 
 Open **Settings → System → Network → HTTP server** and set:
 
-- **Listen addresses:** `127.0.0.1`
+- **Listen addresses:** `127.0.0.1` and `::1`
 - **Server port:** `8123`
 - **Trust X-Forwarded-For:** enabled
-- **Trusted proxies:** `127.0.0.1`
+- **Trusted proxies:** `127.0.0.1` only
 
-Save the settings and accept any restart prompt.
+Save and confirm the settings after Home Assistant restarts. The kiosk uses
+`::1` for passwordless login; leave it out of **Trusted proxies**.
 
 If Caddy returns `400 Bad Request` and the UI is inaccessible through HTTPS,
 open a temporary SSH tunnel from a client on the LAN:
@@ -366,6 +367,11 @@ ssh -N -L 8124:127.0.0.1:8123 benjamin@pi5-server.fritz.box
 
 While that command is running, open `http://localhost:8124` and correct the HTTP
 server settings in the UI.
+
+Before deploying, confirm that the user ID in
+[`home-assistant.nix`](home-assistant.nix) belongs to a non-admin kiosk account.
+After rebuilding, check that the kiosk skips login and that the HTTPS URL
+still asks for a password in a private window on another device.
 
 Under **Settings → Devices & Services → Add Integration**, add:
 

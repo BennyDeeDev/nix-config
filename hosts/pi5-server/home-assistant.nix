@@ -11,14 +11,9 @@
           homeassistant.auth_providers = [
             {
               type = "trusted_networks";
-              trusted_networks = [
-                "192.168.178.11/32"
-                "fd22:f689:1dae:0:ba27:ebff:febe:1fe8/128"
-              ];
-              trusted_users = {
-                "192.168.178.11" = "83f2b0d4b9bf413e8161fc5acd3bbab5";
-                "fd22:f689:1dae:0:ba27:ebff:febe:1fe8" = "83f2b0d4b9bf413e8161fc5acd3bbab5";
-              };
+              # Only the local kiosk uses IPv6. Caddy proxies via 127.0.0.1.
+              trusted_networks = [ "::1/128" ];
+              trusted_users."::1" = "83f2b0d4b9bf413e8161fc5acd3bbab5";
               allow_bypass_login = true;
             }
             { type = "homeassistant"; }

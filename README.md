@@ -43,8 +43,7 @@ can combine `nixos`, `nixosDesktop`, `apps`, `kde`, and `terminal`.
 | --- | --- | --- |
 | `nixosConfigurations.desktop` | Workstation and gaming host | [Installation and Secure Boot](hosts/desktop/README.md) |
 | `darwinConfigurations.mbp-personal` | Personal macOS workstation | [Bootstrap](hosts/mbp-personal/README.md) |
-| `nixosConfigurations.pi5-server` | Server | [Deployment](hosts/pi5-server/README.md) |
-| `nixosConfigurations.pi3-kiosk` | Temporary Pi 3 kiosk test | — |
+| `nixosConfigurations.pi5-server` | Server and Home Assistant kiosk | [Deployment](hosts/pi5-server/README.md) |
 | `homeConfigurations.deck` | SteamOS Home Manager configuration | [Bootstrap and SteamOS notes](hosts/deck/README.md) |
 | `images.pi-bootstrap` | Generic AArch64 bootstrap SD image for Raspberry Pi 3B+ and Pi 5 | [Build and flash](hosts/pi5-server/README.md#1-build-the-bootstrap-sd-image) |
 
@@ -240,7 +239,6 @@ Evaluate the active outputs without activating them:
 nix eval --raw .#darwinConfigurations.mbp-personal.system.drvPath
 nix eval --raw .#nixosConfigurations.desktop.config.system.build.toplevel.drvPath
 nix eval --raw .#nixosConfigurations.pi5-server.config.system.build.toplevel.drvPath
-nix eval --raw .#nixosConfigurations.pi3-kiosk.config.system.build.toplevel.drvPath
 nix eval --raw .#homeConfigurations.deck.activationPackage.drvPath
 nix eval --raw .#images.pi-bootstrap.drvPath
 ```
@@ -273,7 +271,7 @@ nix run nixpkgs#nix-diff -- \
   --skip-already-compared --color auto --context 1
 ```
 
-Use `host=pi5-server` or `pi3-kiosk` for the Pi configurations. For nix-darwin,
+Use `host=pi5-server` for the Pi configuration. For nix-darwin,
 compare the `system` output:
 
 ```bash
